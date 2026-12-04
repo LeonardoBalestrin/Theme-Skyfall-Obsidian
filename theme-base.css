@@ -305,8 +305,6 @@
   background-repeat: repeat-x;
   background-position: center;
   opacity: 0.8;
-  -webkit-mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
 }
 
 /* -------------------------------------------------------------
@@ -456,7 +454,20 @@
   padding: 0.55em 1.1em;
   gap: 0.5em;
   position: relative;
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+/* "dobra" de bandeira no canto inferior esquerdo da faixa de título,
+   como a etiqueta de capítulo do livro — feita com a técnica clássica
+   de triângulo via borda, em vez de clip-path (suporte mais amplo). */
+.callout-title::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 12px 12px;
+  border-color: transparent transparent var(--sf-parchment) var(--sf-parchment);
 }
 .callout-title-inner {
   font-weight: 700;
@@ -529,9 +540,11 @@
   background: color-mix(in srgb, var(--sf-purple) 8%, var(--sf-parchment));
 }
 .callout[data-callout="exemplo"] .callout-title {
-  clip-path: none;
   background: transparent;
   border-bottom: 2px dashed color-mix(in srgb, var(--sf-purple) 45%, transparent);
+}
+.callout[data-callout="exemplo"] .callout-title::after {
+  display: none;
 }
 .callout[data-callout="exemplo"] .callout-title-inner,
 .callout[data-callout="exemplo"] .callout-icon { color: rgb(var(--callout-color)); }
