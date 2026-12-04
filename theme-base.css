@@ -455,20 +455,6 @@
   gap: 0.5em;
   position: relative;
 }
-/* "dobra" de bandeira no canto inferior esquerdo da faixa de título,
-   como a etiqueta de capítulo do livro — feita com a técnica clássica
-   de triângulo via borda, em vez de clip-path (suporte mais amplo). */
-.callout-title::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: 0;
-  height: 0;
-  border-style: solid;
-  border-width: 0 0 12px 12px;
-  border-color: transparent transparent var(--sf-parchment) var(--sf-parchment);
-}
 .callout-title-inner {
   font-weight: 700;
   color: var(--sf-parchment);
@@ -542,9 +528,6 @@
 .callout[data-callout="exemplo"] .callout-title {
   background: transparent;
   border-bottom: 2px dashed color-mix(in srgb, var(--sf-purple) 45%, transparent);
-}
-.callout[data-callout="exemplo"] .callout-title::after {
-  display: none;
 }
 .callout[data-callout="exemplo"] .callout-title-inner,
 .callout[data-callout="exemplo"] .callout-icon { color: rgb(var(--callout-color)); }

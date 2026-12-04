@@ -20,7 +20,7 @@ category-colored callout blocks, echoing the book's layout.
 
 ## What the theme covers
 
-- Typography: **Cinzel** (headings) + **EB Garamond** (body text), loaded via Google Fonts.
+- Typography: **Cinzel** (headings) + **EB Garamond** (body text), embedded as base64 (Obsidian's Content Security Policy blocks remote `@import` stylesheets, so the fonts ship inside the theme).
 - Tables with a solid colored header row and light zebra striping.
 - `inline code` renders as a colored keyword chip (like the book's damage/condition tags: `ELÉTRICO`, `MACHUCADO`, `PERFURANTE`...).
 - Themed callouts: `[!regra]` (rule), `[!ameaca]` (threat), `[!aventura]` (adventure), `[!lore]`, `[!talento]` (talent), `[!exemplo]` (table-talk example) — native Obsidian callout types (`note`, `tip`, `warning`...) are mapped to the same palette.
@@ -61,7 +61,7 @@ Procurar` e busque por **Skyfall**.
 
 ### O que o tema cobre
 
-- Tipografia: **Cinzel** (títulos) + **EB Garamond** (texto corrido), via Google Fonts.
+- Tipografia: **Cinzel** (títulos) + **EB Garamond** (texto corrido), embutidas em base64 (o Obsidian bloqueia `@import` remoto por política de segurança, então as fontes vêm dentro do próprio tema).
 - Tabelas com cabeçalho cheio e zebrado leve.
 - `código inline` vira etiqueta colorida (como os descritores do livro:
   `ELÉTRICO`, `MACHUCADO`, `PERFURANTE`...).
@@ -75,7 +75,8 @@ Procurar` e busque por **Skyfall**.
 ### Arquivos
 
 - `theme-base.css` — o CSS "fonte", editável (cores, tipografia, callouts, tabelas...).
-- `theme.css` — gerado por `build.py` (header + import de fontes + theme-base). **É este arquivo que o Obsidian lê.**
+- `fonts-embedded.css` — Cinzel + EB Garamond em base64 (Google Fonts, SIL OFL).
+- `theme.css` — gerado por `build.py` (header + fontes + theme-base). **É este arquivo que o Obsidian lê.**
 - `manifest.json` — metadados do tema (nome, versão, autor).
 - `preview.html` — página de teste standalone para visualizar mudanças sem abrir o Obsidian.
 - `build.py` — script que remonta `theme.css` depois de editar `theme-base.css`.
