@@ -379,17 +379,16 @@ vez; o navegador/Electron do Obsidian faz cache depois).
   margin: 1.4em auto;
   box-shadow: 0 1px 3px color-mix(in srgb, var(--sf-ink) 15%, transparent);
 }
-.markdown-rendered table th,
-.markdown-rendered table th:nth-child(odd),
-.markdown-rendered table th:nth-child(even) {
+.markdown-rendered.markdown-rendered.markdown-rendered table th {
   font-family: var(--sf-font-display);
-  /* !important: o CSS nativo do Obsidian aplica uma listra em colunas
-     pares do cabeçalho (via :nth-child, mais específico que uma regra
-     simples) que, combinada com texto escuro no modo noturno, deixava
-     metade das colunas do cabeçalho ilegíveis (texto escuro em fundo
-     escuro). Forçamos aqui para o cabeçalho ficar sempre uniforme. */
-  background-color: var(--sf-accent) !important;
-  color: var(--sf-parchment) !important;
+  /* A regra nativa do Obsidian lista o fundo de colunas pares do
+     cabeçalho via :nth-child, com mais especificidade que uma regra
+     simples — sem isso, o texto do cabeçalho (cor pensada para
+     contrastar com o fundo colorido) ficava ilegível em colunas pares
+     no modo escuro. Repetimos a classe acima só para ganhar
+     especificidade e vencer de forma garantida, sem !important. */
+  background-color: var(--sf-accent);
+  color: var(--sf-parchment);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   font-size: 0.85em;
@@ -403,11 +402,11 @@ vez; o navegador/Electron do Obsidian faz cache depois).
   border: none;
   border-top: 1px solid var(--table-border-color);
 }
-.markdown-rendered table tbody tr:nth-child(even) td {
-  background-color: color-mix(in srgb, var(--sf-accent) 9%, var(--sf-parchment)) !important;
+.markdown-rendered.markdown-rendered table tbody tr:nth-child(even) td {
+  background-color: color-mix(in srgb, var(--sf-accent) 9%, var(--sf-parchment));
 }
-.markdown-rendered table tbody tr:nth-child(odd) td {
-  background-color: var(--sf-parchment) !important;
+.markdown-rendered.markdown-rendered table tbody tr:nth-child(odd) td {
+  background-color: var(--sf-parchment);
 }
 
 /* -------------------------------------------------------------
